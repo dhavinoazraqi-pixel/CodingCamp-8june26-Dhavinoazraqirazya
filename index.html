@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense & Budget Visualizer</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="appTitle">Expense Tracker</h1>
+
+    <header>
+        <div class="balance-card">
+            <p id="totalText">Total Spending</p>
+            <h2 id="totalBalance">Rp 0</h2>
+        </div>
+    </header>
+
+    <form id="expenseForm">
+
+        <input
+            type="text"
+            id="itemName"
+            placeholder="Item Name"
+            required
+        >
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="Amount"
+            min="0"
+            required
+        >
+
+        <select id="category" required>
+            <option value="">Choose Category</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Cloth</option>
+            <option>Tax</option>
+            <option>Having Fun</option>
+        </select>
+
+        <input
+            type="text"
+            id="customCategory"
+            placeholder="Custom Category (Optional)">
+
+        <button type="submit" id="addBtn">
+            Add Transaction
+        </button>
+
+    </form>
+
+    <div class="sort-box">
+        <select id="sortSelect">
+            <option value="default">Sort By</option>
+            <option value="amount">Amount</option>
+            <option value="category">Category</option>
+        </select>
+
+        <button id="themeBtn">🌙 Dark Mode</button>
+    </div>
+   <div class="bottom-section">
+
+        <div id="transactionList" class="transaction-list">
+
+        </div>
+
+        <div class="chart-box">
+            <canvas id="expenseChart"></canvas>
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+
+</div>
+</body>
+</html>
